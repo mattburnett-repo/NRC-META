@@ -1,0 +1,1 @@
+show aliases template.

@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans>
+	<!-- business_architecture_segment_ref -->
+	<bean id="business_architecture_segment_refDAO" class="META.model.business_architecture_segment_ref.business_architecture_segment_refDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="business_architecture_segment_refGateway" class="META.model.business_architecture_segment_ref.business_architecture_segment_refGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="business_architecture_segment_refService" class="META.model.business_architecture_segment_ref.business_architecture_segment_refService">
+		<constructor-arg name="business_architecture_segment_refDAO">
+			<ref bean="business_architecture_segment_refDAO"/>
+		</constructor-arg>
+		<constructor-arg name="business_architecture_segment_refGateway">
+			<ref bean="business_architecture_segment_refGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- data_element -->
+	<bean id="data_elementDAO" class="META.model.data_element.data_elementDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_elementGateway" class="META.model.data_element.data_elementGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_elementService" class="META.model.data_element.data_elementService">
+		<constructor-arg name="data_elementDAO">
+			<ref bean="data_elementDAO"/>
+		</constructor-arg>
+		<constructor-arg name="data_elementGateway">
+			<ref bean="data_elementGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- data_element_alias -->
+	<bean id="data_element_aliasDAO" class="META.model.data_element_alias.data_element_aliasDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_aliasGateway" class="META.model.data_element_alias.data_element_aliasGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_aliasService" class="META.model.data_element_alias.data_element_aliasService">
+		<constructor-arg name="data_element_aliasDAO">
+			<ref bean="data_element_aliasDAO"/>
+		</constructor-arg>
+		<constructor-arg name="data_element_aliasGateway">
+			<ref bean="data_element_aliasGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- data_element_entity -->
+	<bean id="data_element_entityDAO" class="META.model.data_element_entity.data_element_entityDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_entityGateway" class="META.model.data_element_entity.data_element_entityGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_entityService" class="META.model.data_element_entity.data_element_entityService">
+		<constructor-arg name="data_element_entityDAO">
+			<ref bean="data_element_entityDAO"/>
+		</constructor-arg>
+		<constructor-arg name="data_element_entityGateway">
+			<ref bean="data_element_entityGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- data_element_registration_status_history -->
+	<bean id="data_element_registration_status_historyDAO" class="META.model.data_element_registration_status_history.data_element_registration_status_historyDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_registration_status_historyGateway" class="META.model.data_element_registration_status_history.data_element_registration_status_historyGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_registration_status_historyService" class="META.model.data_element_registration_status_history.data_element_registration_status_historyService">
+		<constructor-arg name="data_element_registration_status_historyDAO">
+			<ref bean="data_element_registration_status_historyDAO"/>
+		</constructor-arg>
+		<constructor-arg name="data_element_registration_status_historyGateway">
+			<ref bean="data_element_registration_status_historyGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- data_element_data_type_ref -->
+	<bean id="data_element_data_type_refDAO" class="META.model.data_element_data_type_ref.data_element_data_type_refDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_data_type_refGateway" class="META.model.data_element_data_type_ref.data_element_data_type_refGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="data_element_data_type_refService" class="META.model.data_element_data_type_ref.data_element_data_type_refService">
+		<constructor-arg name="data_element_data_type_refDAO">
+			<ref bean="data_element_data_type_refDAO"/>
+		</constructor-arg>
+		<constructor-arg name="data_element_data_type_refGateway">
+			<ref bean="data_element_data_type_refGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- entity -->
+	<bean id="entityDAO" class="META.model.entity.entityDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="entityGateway" class="META.model.entity.entityGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="entityService" class="META.model.entity.entityService">
+		<constructor-arg name="entityDAO">
+			<ref bean="entityDAO"/>
+		</constructor-arg>
+		<constructor-arg name="entityGateway">
+			<ref bean="entityGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- entity_business_architecture_segment -->
+	<bean id="entity_business_architecture_segmentDAO" class="META.model.entity_business_architecture_segment.entity_business_architecture_segmentDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="entity_business_architecture_segmentGateway" class="META.model.entity_business_architecture_segment.entity_business_architecture_segmentGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="entity_business_architecture_segmentService" class="META.model.entity_business_architecture_segment.entity_business_architecture_segmentService">
+		<constructor-arg name="entity_business_architecture_segmentDAO">
+			<ref bean="entity_business_architecture_segmentDAO"/>
+		</constructor-arg>
+		<constructor-arg name="entity_business_architecture_segmentGateway">
+			<ref bean="entity_business_architecture_segmentGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- information_system -->
+	<bean id="information_systemDAO" class="META.model.information_system.information_systemDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="information_systemGateway" class="META.model.information_system.information_systemGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="information_systemService" class="META.model.information_system.information_systemService">
+		<constructor-arg name="information_systemDAO">
+			<ref bean="information_systemDAO"/>
+		</constructor-arg>
+		<constructor-arg name="information_systemGateway">
+			<ref bean="information_systemGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- information_system_data_element -->
+	<bean id="information_system_data_elementDAO" class="META.model.information_system_data_element.information_system_data_elementDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="information_system_data_elementGateway" class="META.model.information_system_data_element.information_system_data_elementGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="information_system_data_elementService" class="META.model.information_system_data_element.information_system_data_elementService">
+		<constructor-arg name="information_system_data_elementDAO">
+			<ref bean="information_system_data_elementDAO"/>
+		</constructor-arg>
+		<constructor-arg name="information_system_data_elementGateway">
+			<ref bean="information_system_data_elementGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- meta_user -->
+	<bean id="meta_userDAO" class="META.model.meta_user.meta_userDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="meta_userGateway" class="META.model.meta_user.meta_userGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="meta_userService" class="META.model.meta_user.meta_userService">
+		<constructor-arg name="meta_userDAO">
+			<ref bean="meta_userDAO"/>
+		</constructor-arg>
+		<constructor-arg name="meta_userGateway">
+			<ref bean="meta_userGateway"/>
+		</constructor-arg>
+	</bean>	
+	<!-- organization -->
+	<bean id="organizationDAO" class="META.model.organization.organizationDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="organizationGateway" class="META.model.organization.organizationGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="organizationService" class="META.model.organization.organizationService">
+		<constructor-arg name="organizationDAO">
+			<ref bean="organizationDAO"/>
+		</constructor-arg>
+		<constructor-arg name="organizationGateway">
+			<ref bean="organizationGateway"/>
+		</constructor-arg>
+	</bean>	
+	<!-- permissible value -->
+	<bean id="permissible_valueDAO" class="META.model.permissible_value.permissible_valueDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="permissible_valueGateway" class="META.model.permissible_value.permissible_valueGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="permissible_valueService" class="META.model.permissible_value.permissible_valueService">
+		<constructor-arg name="permissible_valueDAO">
+			<ref bean="permissible_valueDAO"/>
+		</constructor-arg>
+		<constructor-arg name="permissible_valueGateway">
+			<ref bean="permissible_valueGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- person -->
+	<bean id="personDAO" class="META.model.person.personDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="personGateway" class="META.model.person.personGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="personService" class="META.model.person.personService">
+		<constructor-arg name="personDAO">
+			<ref bean="personDAO"/>
+		</constructor-arg>
+		<constructor-arg name="personGateway">
+			<ref bean="personGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- person_data_element -->
+	<bean id="person_data_elementDAO" class="META.model.person_data_element.person_data_elementDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_data_elementGateway" class="META.model.person_data_element.person_data_elementGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_data_elementService" class="META.model.person_data_element.person_data_elementService">
+		<constructor-arg name="person_data_elementDAO">
+			<ref bean="person_data_elementDAO"/>
+		</constructor-arg>
+		<constructor-arg name="person_data_elementGateway">
+			<ref bean="person_data_elementGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- person_organization_history -->
+	<bean id="person_organization_historyDAO" class="META.model.person_organization_history.person_organization_historyDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_organization_historyGateway" class="META.model.person_organization_history.person_organization_historyGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_organization_historyService" class="META.model.person_organization_history.person_organization_historyService">
+		<constructor-arg name="person_organization_historyDAO">
+			<ref bean="person_organization_historyDAO"/>
+		</constructor-arg>
+		<constructor-arg name="person_organization_historyGateway">
+			<ref bean="person_organization_historyGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- person_type_ref -->
+	<bean id="person_type_refDAO" class="META.model.person_type_ref.person_type_refDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_type_refGateway" class="META.model.person_type_ref.person_type_refGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_type_refService" class="META.model.person_type_ref.person_type_refService">
+		<constructor-arg name="person_type_refDAO">
+			<ref bean="person_type_refDAO"/>
+		</constructor-arg>
+		<constructor-arg name="person_type_refGateway">
+			<ref bean="person_type_refGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- person_person_type -->
+	<bean id="person_person_typeDAO" class="META.model.person_person_type.person_person_typeDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_person_typeGateway" class="META.model.person_person_type.person_person_typeGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="person_person_typeService" class="META.model.person_person_type.person_person_typeService">
+		<constructor-arg name="person_person_typeDAO">
+			<ref bean="person_person_typeDAO"/>
+		</constructor-arg>
+		<constructor-arg name="person_person_typeGateway">
+			<ref bean="person_person_typeGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- privilege -->
+	<bean id="privilegeDAO" class="META.model.privilege.privilegeDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="privilegeGateway" class="META.model.privilege.privilegeGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="privilegeService" class="META.model.privilege.privilegeService">
+		<constructor-arg name="privilegeDAO">
+			<ref bean="privilegeDAO"/>
+		</constructor-arg>
+		<constructor-arg name="privilegeGateway">
+			<ref bean="privilegeGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- registration_status_ref -->
+	<bean id="registration_status_refDAO" class="META.model.registration_status_ref.registration_status_refDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="registration_status_refGateway" class="META.model.registration_status_ref.registration_status_refGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="registration_status_refService" class="META.model.registration_status_ref.registration_status_refService">
+		<constructor-arg name="registration_status_refDAO">
+			<ref bean="registration_status_refDAO"/>
+		</constructor-arg>
+		<constructor-arg name="registration_status_refGateway">
+			<ref bean="registration_status_refGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- source_ref -->
+	<bean id="source_refDAO" class="META.model.source_ref.source_refDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="source_refGateway" class="META.model.source_ref.source_refGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="source_refService" class="META.model.source_ref.source_refService">
+		<constructor-arg name="source_refDAO">
+			<ref bean="source_refDAO"/>
+		</constructor-arg>
+		<constructor-arg name="source_refGateway">
+			<ref bean="source_refGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- standards_package -->
+	<bean id="standards_packageDAO" class="META.model.standards_package.standards_packageDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="standards_packageGateway" class="META.model.standards_package.standards_packageGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="standards_packageService" class="META.model.standards_package.standards_packageService">
+		<constructor-arg name="standards_packageDAO">
+			<ref bean="standards_packageDAO"/>
+		</constructor-arg>
+		<constructor-arg name="standards_packageGateway">
+			<ref bean="standards_packageGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- user_group -->
+	<bean id="user_groupDAO" class="META.model.user_group.user_groupDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_groupGateway" class="META.model.user_group.user_groupGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_groupService" class="META.model.user_group.user_groupService">
+		<constructor-arg name="user_groupDAO">
+			<ref bean="user_groupDAO"/>
+		</constructor-arg>
+		<constructor-arg name="user_groupGateway">
+			<ref bean="user_groupGateway"/>
+		</constructor-arg>
+	</bean>	
+	<!-- user_group_meta_user -->
+	<bean id="user_group_meta_userDAO" class="META.model.user_group_meta_user.user_group_meta_userDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_group_meta_userGateway" class="META.model.user_group_meta_user.user_group_meta_userGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_group_meta_userService" class="META.model.user_group_meta_user.user_group_meta_userService">
+		<constructor-arg name="user_group_meta_userDAO">
+			<ref bean="user_group_meta_userDAO"/>
+		</constructor-arg>
+		<constructor-arg name="user_group_meta_userGateway">
+			<ref bean="user_group_meta_userGateway"/>
+		</constructor-arg>
+	</bean>	
+	<!-- user_group_privilege -->
+	<bean id="user_group_privilegeDAO" class="META.model.user_group_privilege.user_group_privilegeDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_group_privilegeGateway" class="META.model.user_group_privilege.user_group_privilegeGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="user_group_privilegeService" class="META.model.user_group_privilege.user_group_privilegeService">
+		<constructor-arg name="user_group_privilegeDAO">
+			<ref bean="user_group_privilegeDAO"/>
+		</constructor-arg>
+		<constructor-arg name="user_group_privilegeGateway">
+			<ref bean="user_group_privilegeGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- value_domain -->
+	<bean id="value_domainDAO" class="META.model.value_domain.value_domainDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="value_domainGateway" class="META.model.value_domain.value_domainGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="value_domainService" class="META.model.value_domain.value_domainService">
+		<constructor-arg name="value_domainDAO">
+			<ref bean="value_domainDAO"/>
+		</constructor-arg>
+		<constructor-arg name="value_domainGateway">
+			<ref bean="value_domainGateway"/>
+		</constructor-arg>
+	</bean>
+	<!-- value_domain_permissible_value -->
+	<bean id="value_domain_permissible_valueDAO" class="META.model.value_domain_permissible_value.value_domain_permissible_valueDAO">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="value_domain_permissible_valueGateway" class="META.model.value_domain_permissible_value.value_domain_permissible_valueGateway">
+		<constructor-arg name="dsn"><value>${dsn}</value></constructor-arg>
+	</bean>
+	<bean id="value_domain_permissible_valueService" class="META.model.value_domain_permissible_value.value_domain_permissible_valueService">
+		<constructor-arg name="value_domain_permissible_valueDAO">
+			<ref bean="value_domain_permissible_valueDAO"/>
+		</constructor-arg>
+		<constructor-arg name="value_domain_permissible_valueGateway">
+			<ref bean="value_domain_permissible_valueGateway"/>
+		</constructor-arg>
+	</bean>
+</beans>

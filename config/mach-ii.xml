@@ -1,0 +1,1140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mach-ii PUBLIC "-//Mach-II//DTD Mach-II Configuration 1.1.1//EN" "http://www.mach-ii.com/dtds/mach-ii_1_1_1.dtd">
+
+<mach-ii version="1.0">
+	<!-- PROPERTIES -->
+	<properties>
+		<property name="applicationRoot" value="/META"/>
+		<property name="defaultEvent" value="mainMenu"/> 
+		<property name="eventParameter" value="event"/>
+		<property name="parameterPrecedence" value="form"/>
+		<property name="maxEvents" value="10"/> 
+		<property name="exceptionEvent" value="exception"/>
+		<!-- the bean definition file for all of the coldspring stuff -->
+		<!-- the laptops -->
+		<property name="ColdSpringComponentsLocation" value="C:\work\projects\WebWorld\NRC\META\config\beanDefinitionFile.xml"/>
+		<!-- the dell workstation 
+		<property name="ColdSpringComponentsLocation" value="G:\projects\META\config\beanDefinitionFile.xml"/> -->
+		<!-- the ???
+		<property name="ColdSpringComponentsLocation" value="X:\???\META\config\beanDefinitionFile.xml"/> -->
+	</properties>
+
+	<!-- LISTENERS -->	
+	<listeners>
+		<listener name="businessArchitectureSegmentRefListener" type="META.model.business_architecture_segment_ref.business_architecture_segment_refListener" />
+		<listener name="dataElementAliasListener" type="META.model.data_element_alias.data_element_aliasListener" />
+		<listener name="dataElementListener" type="META.model.data_element.dataElementListener" />	
+		<listener name="dataElementDataTypeRefListener" type="META.model.data_element_data_type_ref.data_element_data_type_refListener" />		
+		<listener name="dataElementEntityListener" type="META.model.data_element_entity.data_element_entityListener" />		
+		<listener name="dataElementRegistrationStatusHistoryListener" type="META.model.data_element_registration_status_history.data_element_registration_status_historyListener" />			
+		<listener name="entityListener" type="META.model.entity.entityListener" />				
+		<listener name="entityBusinessArchitectureSegmentListener" type="META.model.entity_business_architecture_segment.entity_business_architecture_segmentListener" />
+		<listener name="informationSystemListener" type="META.model.information_system.information_systemListener" />
+		<listener name="informationSystemDataElementListener" type="META.model.information_system_data_element.information_system_data_elementListener" />		
+		<listener name="metaUserListener" type="META.model.meta_user.meta_userListener" />
+		<listener name="organizationListener" type="META.model.organization.organizationListener" />			
+		<listener name="permissibleValueListener" type="META.model.permissible_value.permissible_valueListener" />				
+		<listener name="personListener" type="META.model.person.personListener" />				
+		<listener name="personDataElementListener" type="META.model.person_data_element.person_data_elementListener" />				
+		<listener name="personOrganizationHistoryListener" type="META.model.person_organization_history.person_organization_historyListener" />		
+		<listener name="personPersonTypeListener" type="META.model.person_person_type.person_person_typeListener" />
+		<listener name="personTypeRefListener" type="META.model.person_type_ref.person_type_refListener" />		
+		<listener name="privilegeListener" type="META.model.privilege.privilegeListener" />		
+		<listener name="registrationStatusRefListener" type="META.model.registration_status_ref.registration_status_refListener" />	
+		<listener name="sourceRefListener" type="META.model.source_ref.source_refListener" />			
+		<listener name="standardsPackageListener" type="META.model.standards_package.standards_packageListener" />
+		<listener name="userGroupListener" type="META.model.user_group.user_groupListener" />
+		<listener name="userGroupMetaUserListener" type="META.model.user_group_meta_user.user_group_meta_userListener" />
+		<listener name="userGroupPrivilegeListener" type="META.model.user_group_privilege.user_group_privilegeListener" />
+		<listener name="valueDomainListener" type="META.model.value_domain.value_domainListener" />			
+	</listeners>
+	
+	<!-- EVENT-FILTERS -->
+	<event-filters>		
+		<event-filter name="privilegesFilter" type="META.filters.permissions.privilegesFilter" />
+	</event-filters>
+
+	<!-- EVENT-HANDLERS -->
+	<event-handlers>
+		<event-handler event="mainMenu" access="public">			
+			<view-page name="mainMenu" />
+		</event-handler>
+		<event-handler event="setValidationFail" access="public">			
+			<view-page name="validationException"/>
+		</event-handler>		
+		<event-handler event="insufficientPrivileges" access="public">			
+			<view-page name="insufficientPrivileges"/>
+		</event-handler>
+		
+		<!-- admin -->
+		<event-handler event="showRefTables" access="public">	
+			<!--  <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="admin" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to view Reference Tables." />
+			</filter> -->
+			<view-page name="refTables"/>
+		</event-handler>
+		<event-handler event="showNonRefTables" access="public">
+			<!-- <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="admin" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to view Non-Reference Tables." />
+			</filter>	 -->			
+			<view-page name="nonRefTables"/>
+		</event-handler>
+		<event-handler event="showRightsPrivileges" access="public">		
+			<!-- <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="admin" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to view Rights and Privileges." />
+			</filter> -->	
+			<view-page name="rightsAndPrivilegeInfo"/>
+		</event-handler>
+		<event-handler event="setRightsAndPrivileges" access="public">	
+			<!--  <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="admin" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Rights and Privileges." />
+			</filter> -->
+			<notify listener="metaUserListener" method="setUserPrivileges" />	
+		</event-handler>
+		<event-handler event="showUserGroups" access="public">
+			<!-- <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="admin" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to view User Groups." />
+			</filter> -->
+			<notify listener="userGroupListener" method="getUserGroups" />					
+			<view-page name="showUserGroups"/>
+		</event-handler>
+		
+		<!-- alias -->
+		<event-handler event="showAlias" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<!--  <notify listener="aliasListener" method="getAlias" /> -->
+			<view-page name="showAlias"/>
+		</event-handler>
+		<event-handler event="showAliases" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<!--  <notify listener="aliasListener" method="getAliases" /> -->
+			<view-page name="showAliases"/>
+		</event-handler>	
+				
+		<!-- authentication -->
+		<event-handler event="login" access="public">
+			<view-page name="login"/>
+		</event-handler>
+		<event-handler event="processUserLogin" access="public">
+			<event-mapping event="success" mapping="mainMenu" />
+			<event-mapping event="fail" mapping="login" />
+			<notify listener="metaUserListener" method="processLogin" />
+		</event-handler>	
+		<event-handler event="processUserLogout" access="public">
+			<event-mapping event="success" mapping="login" />
+			<event-mapping event="fail" mapping="login" />
+			<notify listener="metaUserListener" method="processLogout" />
+		</event-handler>
+		
+		<!-- data_element -->
+		<event-handler event="showDataElement" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementListener" method="getDataElement" />
+			<view-page name="showDataElements"/>
+		</event-handler>
+		<event-handler event="showDataElements" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementListener" method="getDataElements" />
+			<view-page name="showDataElements"/>
+		</event-handler>	
+		<event-handler event="enterDataElement" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="de_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Data Elements." />
+			</filter>
+			<notify listener="dataElementDataTypeRefListener" method="getDataElementDataTypes" />
+			<notify listener="personListener" method="getDataStewards" />
+			<notify listener="informationSystemListener" method="getInformationSystems"/>
+			<notify listener="entityListener" method="getEntities"/>
+		
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown"/>
+			<notify listener="sourceRefListener" method="getSourceRefsForDropdown"/>
+			<notify listener="standardsPackageListener" method="getStandardsPackages"/>
+			<notify listener="valueDomainListener" method="getValueDomains"/>
+			<view-page name="enterDataElement"/>
+		</event-handler>
+		<event-handler event="processEnterDataElement" access="public">
+			<notify listener="dataElementListener" method="setDataElement" />			
+		</event-handler>
+		<event-handler event="editDataElement" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="de_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Data Elements." />
+			</filter>
+			<notify listener="dataElementDataTypeRefListener" method="getDataElementDataTypes" />
+			<notify listener="personListener" method="getDataStewards" />
+			<notify listener="informationSystemListener" method="getInformationSystems"/>
+			<notify listener="entityListener" method="getEntities"/>
+			<notify listener="valueDomainListener" method="getValueDomains"/>
+			
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown"/>
+			<notify listener="sourceRefListener" method="getSourceRefsForDropdown"/>
+			<notify listener="standardsPackageListener" method="getStandardsPackages"/>
+			<!-- <notify listener="dataElementListener" method="getDataElements" /> -->
+			<notify listener="dataElementListener" method="getDataElement" />			
+			<view-page name="editDataElement"/>
+		</event-handler>
+		<event-handler event="processEditDataElement" access="public">
+			<notify listener="dataElementListener" method="setDataElement" />			
+		</event-handler>
+		<event-handler event="deleteDataElement" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="de_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Data Elements." />
+			</filter>
+			<notify listener="dataElementListener" method="deleteDataElement" />			
+		</event-handler>
+		<event-handler event="searchDataElements" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown" />
+			<view-page name="searchDataElements"/>		
+		</event-handler>
+		<event-handler event="processSearchDataElements" access="public">
+			<notify listener="dataElementListener" method="searchDataElements" />	
+			<view-page name="showDataElements"/>
+		</event-handler>
+		<event-handler event="setDataElementSuccess" access="public">
+			<notify listener="dataElementListener" method="getDataElements" />
+			<view-page name="showDataElements"/>
+		</event-handler>
+		<event-handler event="setDataElementFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- data_element_entity -->
+		<event-handler event="showDataElementEntity" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementEntityListener" method="getDataElementEntity" />
+			<view-page name="showDataElementEntities"/>
+		</event-handler>
+		<event-handler event="showDataElementEntities" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementEntityListener" method="getDataElementEntities" />
+			<view-page name="showDataElementEntities"/>
+		</event-handler>
+				
+		<!-- data_element_registration_status -->
+		<event-handler event="showDataElementRegistrationStatusHistory" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="getDataElementRegistrationStatusHistory" />
+			<view-page name="showDataElementRegistrationStatusHistory"/>
+		</event-handler>
+		<event-handler event="showDataElementRegistrationStatusHistories" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="getDataElementRegistrationStatusHistories" />
+			<view-page name="showDataElementRegistrationStatusHistories"/>
+		</event-handler>
+		<event-handler event="dataElementRegistrationInfo" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementListener" method="getDataElements" />
+			<view-page name="selectDataElementsForRegistration"/>
+		</event-handler>
+		<event-handler event="editDataElementRegistrationStatusHistory" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="rs_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Registration Statuses." />
+			</filter>	
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefs" />
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="getDataElementRegistrationStatusHistory" />		
+			<view-page name="editDataElementRegistrationStatusHistory"/>
+		</event-handler>
+		<event-handler event="processEditDataElementRegistrationStatusHistory" access="public">
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="setDataElementRegistrationStatusHistory" />	
+		</event-handler>
+		<event-handler event="deleteDataElementRegistrationStatusHistory" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="rs_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Registration Statuses." />
+			</filter>
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="deleteDataElementRegistrationStatusHistory" />			
+		</event-handler>
+		<event-handler event="setDataElementRegistrationStatusHistorySuccess" access="public">	
+			<notify listener="dataElementRegistrationStatusHistoryListener" method="getDataElementRegistrationStatuses" />				
+			<view-page name="showDataElementRegistrationStatuses"/>
+		</event-handler>
+		<event-handler event="setDataElementRegistrationStatusFail" access="public">					
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- data_element_data_steward (this probably person_data_element related, but for now let's handle it in it's own little sandbox-->	
+		<!-- vvv not sure where to put this... vvv -->
+		<event-handler event="showDataStewards" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personListener" method="getDataStewards" />			
+			<view-page name="showDataStewards"/>
+		</event-handler>	
+		<!-- ^^^ not sure where to put this... ^^^ -->	
+		<event-handler event="showDataElementsDataStewards" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personDataElementListener" method="getPersonDataElements" />			
+			<view-page name="showDataElementDataStewards"/>
+		</event-handler>			
+		<event-handler event="dataElementDataStewardInfo" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementListener" method="getDataElements" />	
+			<view-page name="selectDataElementForDataSteward"/>
+		</event-handler>
+		<event-handler event="editDataElementDataSteward" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personListener" method="getPersons" />
+			<notify listener="dataElementListener" method="getDataElement" />	
+			<notify listener="personDataElementListener" method="getPersonDataElement" />
+			<view-page name="editDataElementDataSteward"/>
+		</event-handler>
+		<event-handler event="processEditDataElementDataSteward" access="public">
+			<notify listener="personDataElementListener" method="setDataElementDataSteward" />	
+		</event-handler>
+		<event-handler event="deleteDataElementDataSteward" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personDataElementListener" method="deleteDataElementDataSteward" />	
+		</event-handler>
+		<event-handler event="setDataElementDataStewardSuccess" access="public">
+			<notify listener="personDataElementListener" method="getPersonDataElements" />
+			<view-page name="showDataElementDataStewards"/>
+		</event-handler>
+			<event-handler event="setDataElementDataSteward" access="public">					
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- entity -->
+		<event-handler event="showEntity" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="entityListener" method="getEntity" />
+			<view-page name="showEntities"/>
+		</event-handler>
+		<event-handler event="showEntities" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="entityListener" method="getEntities" />
+			<view-page name="showEntities"/>
+		</event-handler>
+		<event-handler event="enterEntity" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="ent_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Entities." />
+			</filter>
+			<!--  <notify listener="businessArchitectureSegmentRefListener" method="getBusinessArchitectureSegmentRefs"/> -->
+			<notify listener="informationSystemListener" method="getInformationSystems"/>
+			<notify listener="sourceRefListener" method="getSourceRefs"/>
+			<view-page name="enterEntity"/>
+		</event-handler>
+		<event-handler event="processEnterEntity" access="public">
+			<notify listener="entityListener" method="setEntity" />
+		</event-handler>
+		<event-handler event="editEntity" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="ent_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Entities." />
+			</filter>
+			<!--  <notify listener="businessArchitectureSegmentRefListener" method="getBusinessArchitectureSegmentRefs"/> -->
+			<notify listener="informationSystemListener" method="getInformationSystems"/>
+			<notify listener="sourceRefListener" method="getSourceRefs"/>
+			<notify listener="entityListener" method="getEntity" />
+			<view-page name="editEntity"/>
+		</event-handler>
+		<event-handler event="processEditEntity" access="public">
+			<notify listener="entityListener" method="setEntity" />
+		</event-handler>
+		<event-handler event="deleteEntity" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="ent_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Entities." />
+			</filter>
+			<notify listener="entityListener" method="deleteEntity" />			
+		</event-handler>
+		<event-handler event="setEntitySuccess" access="public">
+			<notify listener="entityListener" method="getEntities" />
+			<view-page name="showEntities"/>
+		</event-handler>
+		<event-handler event="setEntityFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- information_system -->
+		<event-handler event="showInformationSystem" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="informationSystemListener" method="getInformationSystem"/>
+			<view-page name="showInformationSystems"/>
+		</event-handler>
+		<event-handler event="showInformationSystems" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="informationSystemListener" method="getInformationSystems" />
+			<view-page name="showInformationSystems"/>
+		</event-handler>
+		<event-handler event="enterInformationSystem" access="public">	
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="is_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Information Systems." />
+			</filter>			
+			<notify listener="sourceRefListener" method="getSourceRefsForDropdown"/>
+			<view-page name="enterInformationSystem"/>
+		</event-handler>
+		<event-handler event="processEnterInformationSystem" access="public">
+			<notify listener="informationSystemListener" method="setInformationSystem" />
+		</event-handler>
+		<event-handler event="editInformationSystem" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="is_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Information Systems." />
+			</filter>	
+			<notify listener="sourceRefListener" method="getSourceRefsForDropdown"/>
+			<notify listener="informationSystemListener" method="getInformationSystems" />
+			<notify listener="informationSystemListener" method="getInformationSystem" />
+			<view-page name="editInformationSystem"/>
+		</event-handler>
+		<event-handler event="processEditInformationSystem" access="public">
+			<notify listener="informationSystemListener" method="setInformationSystem" />
+		</event-handler>
+		<event-handler event="deleteInformationSystem" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="is_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Information Systems." />
+			</filter>
+			<notify listener="informationSystemListener" method="deleteInformationSystem" />			
+		</event-handler>
+		<event-handler event="setInformationSystemSuccess" access="public">
+			<notify listener="informationSystemListener" method="getInformationSystems" />
+			<view-page name="showInformationSystems"/>
+		</event-handler>
+		<event-handler event="setInformationSystemFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+				
+		<!-- information_system_data_element -->
+		<event-handler event="showSystemDataElement" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="informationSystemDataElementListener" method="getSystemDataElement" />
+			<view-page name="showSystemDataElement"/>
+		</event-handler>
+		<event-handler event="showSystemDataElements" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="informationSystemDataElementListener" method="getSystemDataElements" />
+			<view-page name="showSystemDataElements"/>
+		</event-handler>
+		
+		<!-- meta_user -->
+		<event-handler event="showMetaUser" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="metaUserListener" method="getMetaUser" />
+			<view-page name="showMetaUsers"/>
+		</event-handler>
+		<event-handler event="showMetaUsers" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="metaUserListener" method="getMetaUsers" />
+			<view-page name="showMetaUsers"/>
+		</event-handler>
+		<event-handler event="enterMetaUser" access="public">
+			 <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="user_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Users." />
+			</filter> 	
+			<view-page name="enterMetaUser"/>
+		</event-handler>
+		<event-handler event="processEnterMetaUser" access="public">
+			<notify listener="metaUserListener" method="setMetaUser" />			
+		</event-handler>
+		<event-handler event="editMetaUser" access="public">
+			 <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="user_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Users." />
+			</filter>
+			<notify listener="userGroupListener" method="getUserGroups" />
+			<notify listener="userGroupMetaUserListener" method="getMetaUserUserGroups" />
+			<notify listener="metaUserListener" method="getMetaUser" />
+			<notify listener="metaUserListener" method="getMetaUsers" />
+			<view-page name="editMetaUser"/>
+		</event-handler>
+		<event-handler event="processEditMetaUser" access="public">			
+			<notify listener="metaUserListener" method="setMetaUser" />
+		</event-handler>
+		<event-handler event="deleteMetaUser" access="public">
+			 <filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="user_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Users." />
+			</filter>
+			<notify listener="metaUserListener" method="deleteMetaUser" />			
+		</event-handler>
+		<event-handler event="editMetaUserSuccess" access="public">
+			<notify listener="metaUserListener" method="getMetaUser" />
+			<view-page name="showMetaUser"/>
+		</event-handler>
+		<event-handler event="setMetaUserSuccess" access="public">
+			<notify listener="metaUserListener" method="getMetaUsers" />
+			<view-page name="showMetaUsers"/>
+		</event-handler>
+		<event-handler event="setMetaUserFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>		
+		
+		<!-- organization -->
+		<event-handler event="showOrganization" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganization" />
+			<view-page name="showOrganizations"/>
+		</event-handler>
+		<event-handler event="showOrganizations" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<view-page name="showOrganizations"/>
+		</event-handler>
+		<event-handler event="enterOrganization" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="org_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Organizations." />
+			</filter>
+			<view-page name="enterOrganization"/>
+		</event-handler>
+		<event-handler event="processEnterOrganization" access="public">
+			<notify listener="organizationListener" method="setOrganization" />
+		</event-handler>
+		<event-handler event="editOrganization" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="org_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Organizations." />
+			</filter>	
+			<notify listener="organizationListener" method="getOrganization" />
+			<view-page name="editOrganization"/>
+		</event-handler>
+		<event-handler event="processEditOrganization" access="public">
+			<notify listener="organizationListener" method="setOrganization" />
+		</event-handler>
+		<event-handler event="deleteOrganization" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="org_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Organizations." />
+			</filter>
+			<notify listener="organizationListener" method="deleteOrganization" />			
+		</event-handler>
+		<event-handler event="setOrganizationSuccess" access="public">
+			<notify listener="organizationListener" method="getOrganizations" />
+			<view-page name="showOrganizations"/>
+		</event-handler>
+		<event-handler event="setOrganizationFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- permissible values -->
+		<event-handler event="showPermissibleValues" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="permissibleValueListener" method="getPermissibleValues" />
+			<view-page name="showPermissibleValues"/>
+		</event-handler>
+		<event-handler event="enterPermissibleValue" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<!--  <notify listener="personListener" method="getPersons" /> -->
+			<notify listener="valueDomainListener" method="getValueDomains" />
+			<view-page name="enterPermissibleValue"/>
+		</event-handler>
+		<event-handler event="processEnterPermissibleValue" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="permissibleValueListener" method="setPermissibleValue" />
+		</event-handler>
+		<event-handler event="editPermissibleValue" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="valueDomainListener" method="getValueDomains" />			
+			<notify listener="permissibleValueListener" method="getPermissibleValue" />
+			<!-- <notify listener="permissibleValueListener" method="getPermissibleValues" /> -->
+			<view-page name="editPermissibleValue"/>
+		</event-handler>
+		<event-handler event="processEditPermissibleValue" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="permissibleValueListener" method="getPermissibleValue" />
+			<view-page name="editPermissibleValue"/>
+		</event-handler>		
+				
+		<event-handler event="deletePermissibleValue" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="permissibleValueListener" method="deletePermissibleValue" />
+			<notify listener="permissibleValueListener" method="getPermissibleValues" />
+			<view-page name="showPermissibleValues"/> <!--  -->
+		</event-handler>			
+		
+		<event-handler event="setPermissibleValueFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- person -->
+		<event-handler event="showPerson" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personListener" method="getPerson" />
+			<view-page name="showPersons"/>
+		</event-handler>
+		<event-handler event="showPersons" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personListener" method="getPersons" />
+			<view-page name="showPersons"/>
+		</event-handler>
+		<event-handler event="enterPerson" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="per_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Persons." />
+			</filter>
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="personTypeRefListener" method="getPersonTypeRefsForDropdown" />
+			<view-page name="enterPerson"/>
+		</event-handler>
+		<event-handler event="processEnterPerson" access="public">
+			<notify listener="personListener" method="setPerson" />
+		</event-handler>
+		<event-handler event="editPerson" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="per_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Persons." />
+			</filter>	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="personListener" method="getPerson" />
+			<notify listener="personTypeRefListener" method="getPersonTypeRefsForDropdown" />
+			<view-page name="editPerson"/>
+		</event-handler>
+		<event-handler event="processEditPerson" access="public">
+			<notify listener="personListener" method="setPerson" />
+		</event-handler>
+		<event-handler event="deletePerson" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="per_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Persons." />
+			</filter>
+			<notify listener="personListener" method="deletePerson" />			
+		</event-handler>
+		<event-handler event="setPersonSuccess" access="public">
+			<notify listener="personListener" method="getPersons" />
+			<view-page name="showPersons"/>
+		</event-handler>
+		<event-handler event="setPersonFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- person_data_element -->
+		<event-handler event="showPersonDataElement" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personDataElementListener" method="getPersonDataElement" />
+			<view-page name="showPersonDataElement"/>
+		</event-handler>
+		<event-handler event="showPersonDataElements" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personDataElementListener" method="getPersonDataElements" />
+			<view-page name="showPersonDataElements"/>
+		</event-handler>
+		<event-handler event="personDataElementInfo" access="public">
+			<!--  <notify listener="personDataElementListener" method="getPersonDataElements" /> -->
+			<view-page name="test"/>
+		</event-handler>
+		
+		<!-- person_organization_history -->
+		<event-handler event="showPersonOrganization" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personOrganizationHistoryListener" method="getPersonOrganization" />
+			<view-page name="showPersonOrganization"/>
+		</event-handler>
+		<event-handler event="showPersonOrganizations" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personOrganizationHistoryListener" method="getPersonOrganizations" />
+			<view-page name="showPersonOrganizations"/>
+		</event-handler>		
+		<event-handler event="personOrganizationInfo" access="public">
+			<notify listener="personListener" method="getPersons" />
+			<view-page name="selectPersonsForOrganization"/>
+		</event-handler>
+		<event-handler event="enterPersonOrganization" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="personListener" method="getPerson" />
+			<view-page name="selectPersonOrganization"/>
+		</event-handler>
+		<event-handler event="processEnterPersonOrganization" access="public">			
+			<notify listener="personOrganizationHistoryListener" method="setPersonOrganization" />			
+		</event-handler>		
+		<event-handler event="editPersonOrganization" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="personOrganizationHistoryListener" method="getPersonOrganization" />			
+			<view-page name="editPersonOrganization"/>
+		</event-handler>		
+		<event-handler event="processEditPersonOrganization" access="public">
+			<notify listener="personOrganizationHistoryListener" method="setPersonOrganization" />
+		</event-handler>
+		<event-handler event="deletePersonOrganization" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personOrganizationHistoryListener" method="deletePersonOrganization" />			
+		</event-handler>
+		<event-handler event="setPersonOrganizationSuccess" access="public">
+			<notify listener="personOrganizationHistoryListener" method="getPersonOrganizations" />
+			<view-page name="showPersonOrganizations"/>
+		</event-handler>
+		<event-handler event="setPersonOrganizationFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- person_type_ref -->
+		<event-handler event="showPersonTypeRef" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personTypeRefListener" method="getPersonTypeRef" />
+			<view-page name="showPersonTypeRefs"/>
+		</event-handler>
+		<event-handler event="showPersonTypeRefs" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="personTypeRefListener" method="getPersonTypeRefs" />
+			<view-page name="showPersonTypeRefs"/>
+		</event-handler>
+		<event-handler event="enterPersonTypeRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Person Types." />
+			</filter>
+			<view-page name="enterPersonTypeRef"/>
+		</event-handler>
+		<event-handler event="processEnterPersonTypeRef" access="public">
+			<notify listener="personTypeRefListener" method="setPersonTypeRef" />			
+		</event-handler>
+		<event-handler event="editPersonTypeRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Person Types." />
+			</filter>
+			<notify listener="personTypeRefListener" method="getPersonTypeRef" />
+			<view-page name="editPersonTypeRef"/>
+		</event-handler>
+		<event-handler event="processEditPersonTypeRef" access="public">
+			<notify listener="personTypeRefListener" method="setPersonTypeRef" />
+		</event-handler>
+			<event-handler event="deletePersonTypeRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Person Types." />
+			</filter>	
+			<notify listener="personTypeRefListener" method="deletePersonTypeRef" />			
+		</event-handler>
+		<event-handler event="setPersonTypeRefSuccess" access="public">
+			<notify listener="personTypeRefListener" method="getPersonTypeRefs" />
+			<view-page name="showPersonTypeRefs"/>
+		</event-handler>
+		<event-handler event="setPersonTypeRefFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- registration_status_ref -->
+		<event-handler event="showRegistrationStatusRef" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRef" />
+			<view-page name="showRegistrationStatusRefs"/>
+		</event-handler>
+		<event-handler event="showRegistrationStatusRefs" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefs" />
+			<view-page name="showRegistrationStatusRefs"/>
+		</event-handler>
+		<event-handler event="enterRegistrationStatusRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Registration Statuses." />
+			</filter>
+			<view-page name="enterRegistrationStatusRef"/>
+		</event-handler>
+		<event-handler event="processEnterRegistrationStatusRef" access="public">
+			<notify listener="registrationStatusRefListener" method="setRegistrationStatusRef" />			
+		</event-handler>
+		<event-handler event="editRegistrationStatusRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Registration Statuses." />
+			</filter>
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRef" />
+			<view-page name="editRegistrationStatusRef"/>
+		</event-handler>
+		<event-handler event="processEditRegistrationStatusRef" access="public">
+			<notify listener="registrationStatusRefListener" method="setRegistrationStatusRef" />			
+		</event-handler>
+		<event-handler event="deleteRegistrationStatusRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Registration Statuses." />
+			</filter>	
+			<notify listener="registrationStatusRefListener" method="deleteRegistrationStatusRef" />			
+		</event-handler>
+		<event-handler event="setRegistrationStatusRefSuccess" access="public">
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefs" />
+			<view-page name="showRegistrationStatusRefs"/>
+		</event-handler>
+		<event-handler event="setRegistrationStatusRefFail" access="public">
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- REPORTS -->
+		<event-handler event="searchDataElementsForReport" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown" />
+			<view-page name="searchDataElementsForReport"/>		
+		</event-handler>
+		<event-handler event="processDataElementsForReport" access="public">
+			<notify listener="dataElementListener" method="searchDataElements" />	
+			<view-page name="dataElementDetailsRpt"/>
+		</event-handler>
+		<!--  <event-handler event="getStandardsPackageReport" access="public">
+			<view-page name="standardsPackageRpt"/>
+		</event-handler> -->
+		<event-handler event="searchDataElementsForRegStatusReport" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown" />
+			<view-page name="searchDataElementsForRegStatusReport"/>		
+		</event-handler>
+		<event-handler event="processSearchDataElementsForRegStatusReport" access="public">
+			<notify listener="dataElementListener" method="searchDataElements" />	
+			<view-page name="registrationStatusRpt"/>
+		</event-handler>
+		<event-handler event="getRegistrationStatusReport" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<view-page name="registrationStatusRpt"/>
+		</event-handler>
+		<event-handler event="searchDataElementsByOrgReport" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="organizationListener" method="getOrganizations" />
+			<notify listener="registrationStatusRefListener" method="getRegistrationStatusRefsForDropdown" />
+			<view-page name="searchDataElementsForOrgReport"/>		
+		</event-handler>
+		<event-handler event="processSearchDataElementsForOrgReport" access="public">
+			<notify listener="dataElementListener" method="searchDataElements" />	
+			<view-page name="dataElementByOrgRpt"/>
+		</event-handler>
+		
+		<!-- source_ref -->
+		<event-handler event="showSourceRef" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="sourceRefListener" method="getSourceRef" />
+			<view-page name="showSourceRefs"/>
+		</event-handler>
+		<event-handler event="showSourceRefs" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="sourceRefListener" method="getSourceRefs" />
+			<view-page name="showSourceRefs"/>
+		</event-handler>
+		<event-handler event="enterSourceRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_create" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to create Sources." />
+			</filter>
+			<view-page name="enterSourceRef"/>
+		</event-handler>
+		<event-handler event="processEnterSourceRef" access="public">
+			<notify listener="sourceRefListener" method="setSourceRef" />			
+		</event-handler>		
+		<event-handler event="editSourceRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_edit" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to edit Sources." />
+			</filter>
+			<notify listener="sourceRefListener" method="getSourceRef" />
+			<view-page name="editSourceRef"/>
+		</event-handler>
+		<event-handler event="processEditSourceRef" access="public">
+			<notify listener="sourceRefListener" method="setSourceRef" />			
+		</event-handler>
+		<event-handler event="deleteSourceRef" access="public">
+			<filter name="privilegesFilter">				
+				<parameter name="requiredPermissions" value="lu_delete" />	
+				<parameter name="invalidEvent" value="insufficientPrivileges" />	
+				<parameter name="invalidMessage" value="This user does not have sufficient privileges to delete Sources." />
+			</filter>	
+			<notify listener="sourceRefListener" method="deleteSourceRef" />			
+		</event-handler>
+		<event-handler event="setSourceRefSuccess" access="public">
+			<notify listener="sourceRefListener" method="getSourceRefs" />
+			<view-page name="showSourceRefs"/>
+		</event-handler>
+		<event-handler event="setSourceRefFail" access="public">			
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- standards_package -->
+		<event-handler event="showStandardsPackage" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="standardsPackageListener" method="getStandardsPackage" />
+			<view-page name="showStandardsPackage"/>
+		</event-handler>
+		<event-handler event="showStandardsPackages" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="standardsPackageListener" method="getStandardsPackages" />
+			<view-page name="showStandardsPackages"/>
+		</event-handler>
+		<event-handler event="enterStandardsPackage" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<view-page name="enterStandardsPackage"/>
+		</event-handler>
+		<event-handler event="processEnterStandardsPackage" access="public">
+			<notify listener="standardsPackageListener" method="setStandardsPackage" />
+		</event-handler>
+		<event-handler event="editStandardsPackage" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="standardsPackageListener" method="getStandardsPackage" />
+			<view-page name="editStandardsPackage"/>
+		</event-handler>
+		<event-handler event="processEditStandardsPackage" access="public">
+			<notify listener="standardsPackageListener" method="setStandardsPackage" />
+		</event-handler>	
+		<event-handler event="deleteStandardsPackage" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="standardsPackageListener" method="deleteStandardsPackage" />
+		</event-handler>			
+		<event-handler event="setStandardsPackageSuccess" access="public">
+			<notify listener="standardsPackageListener" method="getStandardsPackages" />
+			<view-page name="showStandardsPackages"/>
+		</event-handler>
+		<event-handler event="setStandardsPackageFail" access="public">			
+			<view-page name="listenerException"/>
+		</event-handler>				
+				
+		<event-handler event="testbed" access="public">
+			<view-page name="testbed"/>
+		</event-handler>
+		
+		<!-- user_group_meta_user -->
+		<event-handler event="editUserGroup" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="userGroupListener" method="getUserGroup" />
+			<notify listener="userGroupListener" method="getUserGroups" />
+			<notify listener="privilegeListener" method="getPrivileges" />
+			<notify listener="metaUserListener" method="getMetaUsers" />			
+			<view-page name="editUserGroup"/>
+		</event-handler>
+		<event-handler event="processEditUserGroup" access="public">
+			<notify listener="userGroupListener" method="setUserGroup" />
+			<view-page name="test"/>
+		</event-handler>
+		
+		<!-- user_group_privilege -->		
+		
+		<!-- value_domain -->
+		<event-handler event="showValueDomain" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="valueDomainListener" method="getValueDomain" />
+			<view-page name="showValueDomains"/>
+		</event-handler>
+		<event-handler event="showValueDomains" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="valueDomainListener" method="getValueDomains" />
+			<view-page name="showValueDomains"/>
+		</event-handler>
+		<event-handler event="enterValueDomain" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementListener" method="getDataElements" />
+			<notify listener="sourceRefListener" method="getSourceRefs" />
+			<view-page name="enterValueDomain"/>
+		</event-handler>
+		<event-handler event="processEnterValueDomain" access="public">
+			<notify listener="valueDomainListener" method="setValueDomain" />			
+		</event-handler>
+		<event-handler event="editValueDomain" access="public">		
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementDataTypeRefListener" method="getDataElementDataTypes" />  
+			<notify listener="sourceRefListener" method="getSourceRefs" />
+			<notify listener="permissibleValueListener" method="getAssignedPermissibleValues" />  
+			<notify listener="valueDomainListener" method="getValueDomain" />
+			<view-page name="editValueDomain"/>
+		</event-handler>
+		<event-handler event="processEditValueDomain" access="public">
+			<notify listener="valueDomainListener" method="setValueDomain" />
+		</event-handler>
+		<event-handler event="assignPermissibleValueToValueDomain" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="permissibleValueListener" method="setPermissibleValue" />
+			
+			<notify listener="dataElementDataTypeRefListener" method="getDataElementDataTypes" /> 
+			<notify listener="sourceRefListener" method="getSourceRefs" />
+			<notify listener="permissibleValueListener" method="getAssignedPermissibleValues" />  <!-- for the value domain -->
+			<notify listener="valueDomainListener" method="getValueDomain" />
+			<view-page name="editValueDomain"/>
+		</event-handler>		
+		<event-handler event="removePermissibleValueFromValueDomain" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="dataElementDataTypeRefListener" method="getDataElementDataTypes" />  
+			<notify listener="permissibleValueListener" method="deletePermissibleValue" />
+			
+			<notify listener="sourceRefListener" method="getSourceRefs" />			
+			<notify listener="permissibleValueListener" method="getAssignedPermissibleValues" /> 
+			<notify listener="valueDomainListener" method="getValueDomain" />
+			<view-page name="editValueDomain"/> 
+		</event-handler>
+		<event-handler event="deleteValueDomain" access="public">
+			<!-- <filter name="someFilter" /> -->	
+			<notify listener="valueDomainListener" method="deleteValueDomain" />
+		</event-handler>
+		<event-handler event="setValueDomainSuccess" access="public">
+			<notify listener="valueDomainListener" method="getValueDomains" />
+			<view-page name="showValueDomains"/>
+		</event-handler>
+		<event-handler event="setValueDomainFail" access="public">			
+			<view-page name="listenerException"/>
+		</event-handler>
+		
+		<!-- exception -->
+		<event-handler event="exception" access="private">
+			<view-page name="exception"/>
+		</event-handler>
+	</event-handlers>
+	
+	<!-- PAGE-VIEWS -->
+	<page-views>
+		<!-- app-wide -->
+		<page-view name="login" page="/views/login.cfm"/>
+		<page-view name="mainMenu" page="/views/mainMenu.cfm"/>
+		<page-view name="exception" page="/views/exceptions/exception.cfm"/>
+		<page-view name="listenerException" page="/views/exceptions/listenerException.cfm"/>
+		<page-view name="validationException" page="/views/exceptions/validationException.cfm"/>
+		<page-view name="refTables" page="/views/controls/display/showRefTables.cfm"/>
+		<page-view name="nonRefTables" page="/views/controls/display/showNonRefTables.cfm"/>
+		<page-view name="rightsAndPrivilegeInfo" page="/views/controls/display/showRightsAndPrivilegesInfo.cfm"/>		
+		<page-view name="insufficientPrivileges" page="/views/exceptions/insufficientPrivileges.cfm"/>
+				
+		<page-view name="testbed" page="/views/test.cfm"/>	
+
+		<!-- reports -->
+		<page-view name="dataElementDetailsRpt" page="/views/reports/dataElementDetails_Rpt.cfm"/>
+		<page-view name="standardsPackageRpt" page="/views/reports/standardsPackage_Rpt.cfm"/>
+		<page-view name="registrationStatusRpt" page="/views/reports/registrationStatus_Rpt.cfm"/>
+		<page-view name="dataElementByOrgRpt" page="/views/reports/dataElementByOrg_Rpt.cfm"/>		
+		
+		<!-- alias -->
+		<page-view name="showAliases" page="/views/controls/display/showAliases.cfm"/>
+		
+		<!-- data_element -->
+		<page-view name="showDataElements" page="/views/controls/display/showDataElements.cfm"/>
+		<page-view name="searchDataElements" page="/views/controls/search/searchDataElements.cfm"/>
+		<page-view name="searchDataElementsForReport" page="/views/controls/search/searchDataElementsForReport.cfm"/>
+		<page-view name="searchDataElementsForRegStatusReport" page="/views/controls/search/searchDataElementsForRegStatusReport.cfm"/>
+		<page-view name="searchDataElementsForOrgReport" page="/views/controls/search/searchDataElementsForOrgReport.cfm"/>
+		<page-view name="enterDataElement" page="/views/controls/entry/enterDataElement.cfm"/>	
+		<page-view name="editDataElement" page="/views/controls/edit/editDataElement.cfm"/>						
+			
+		<!-- data_element_entity -->	
+		<page-view name="showDataElementEntities" page="/views/controls/display/showDataElementEntities.cfm"/>				
+		
+		<!-- data_element_registration_status -->
+		<page-view name="selectDataElementsForRegistration" page="/views/controls/entry/enterDataElementsForRegistration.cfm"/>
+		<page-view name="showDataElementRegistrationStatuses" page="/views/controls/display/showDataElementRegistrationStatuses.cfm"/>		
+		<page-view name="selectDataElementRegistrationStatus" page="/views/controls/entry/enterDataElementRegistrationStatus.cfm"/>
+		<page-view name="editDataElementRegistrationStatus" page="/views/controls/edit/editDataElementRegistrationStatus.cfm"/>
+		
+		<!-- entity -->
+		<page-view name="showEntities" page="/views/controls/display/showEntities.cfm"/>
+		<page-view name="enterEntity" page="/views/controls/entry/enterEntity.cfm"/>	
+		<page-view name="editEntity" page="/views/controls/edit/editEntity.cfm"/>
+		
+		<!-- information_system -->
+		<page-view name="showInformationSystems" page="/views/controls/display/showInformationSystems.cfm"/>
+		<page-view name="enterInformationSystem" page="/views/controls/entry/enterInformationSystem.cfm"/>
+		<page-view name="editInformationSystem" page="/views/controls/edit/editInformationSystem.cfm"/>
+		
+		<!-- meta_user -->
+		<page-view name="showMetaUsers" page="/views/controls/display/showMetaUsers.cfm"/>
+		<page-view name="enterMetaUser" page="/views/controls/entry/enterMetaUser.cfm"/>
+		<page-view name="editMetaUser" page="/views/controls/edit/editMetaUser.cfm"/>		
+		
+		<!-- organization -->
+		<page-view name="showOrganizations" page="/views/controls/display/showOrganizations.cfm"/>
+		<page-view name="enterOrganization" page="/views/controls/entry/enterOrganization.cfm"/>
+		<page-view name="editOrganization" page="/views/controls/edit/editOrganization.cfm"/>
+		
+		<!-- person -->		
+		<page-view name="showPersons" page="/views/controls/display/showPersons.cfm"/>
+		<page-view name="enterPerson" page="/views/controls/entry/enterPerson.cfm"/>
+		<page-view name="editPerson" page="/views/controls/edit/editPerson.cfm"/>
+		
+		<!-- person_data_element (data steward?) -->
+		<page-view name="showDataStewards" page="/views/controls/display/showPersons.cfm"/>
+		<page-view name="selectDataElementForDataSteward" page="/views/controls/entry/enterDataElementForDataSteward.cfm"/>
+		<page-view name="selectDataElementDataSteward" page="/views/controls/entry/enterDataElementDataSteward.cfm"/>
+		<page-view name="showDataElementDataStewards" page="/views/controls/display/showDataElementsDataStewards.cfm"/>
+		<page-view name="editDataElementDataSteward" page="/views/controls/edit/editDataElementDataSteward.cfm"/>
+		
+		<page-view name="showPersonDataElements" page="/views/controls/display/showPersonDataElements.cfm"/>
+			
+		<!-- person_organization -->
+		<page-view name="selectPersonsForOrganization" page="/views/controls/entry/enterPersonForOrganization.cfm"/>
+		<page-view name="selectPersonOrganization" page="/views/controls/entry/enterPersonOrganization.cfm"/>
+		<page-view name="showPersonOrganizations" page="/views/controls/display/showPersonOrganizations.cfm"/>
+		<page-view name="editPersonOrganization" page="/views/controls/edit/editPersonOrganization.cfm"/>
+		
+		<!-- permissible_value -->
+		<page-view name="showPermissibleValues" page="/views/controls/display/showPermissibleValues.cfm"/>
+		<page-view name="enterPermissibleValue" page="/views/controls/entry/enterPermissibleValue.cfm"/>
+		<page-view name="editPermissibleValue" page="/views/controls/edit/editPermissibleValue.cfm"/>		
+		
+		<!-- person_type_ref-->
+		<page-view name="showPersonTypeRefs" page="/views/controls/display/showPersonTypeRefs.cfm"/>
+		<page-view name="enterPersonTypeRef" page="/views/controls/entry/enterPersonTypeRef.cfm"/>
+		<page-view name="editPersonTypeRef" page="/views/controls/edit/editPersonTypeRef.cfm"/>
+		
+		<!-- registration_status_ref -->
+		<page-view name="showRegistrationStatusRefs" page="/views/controls/display/showRegistrationStatusRefs.cfm"/>
+		<page-view name="enterRegistrationStatusRef" page="/views/controls/entry/enterRegistrationStatusRef.cfm"/>
+		<page-view name="editRegistrationStatusRef" page="/views/controls/edit/editRegistrationStatusRef.cfm"/>
+		
+		<!-- source_ref -->
+		<page-view name="showSourceRefs" page="/views/controls/display/showSourceRefs.cfm"/>
+		<page-view name="enterSourceRef" page="/views/controls/entry/enterSourceRef.cfm"/>
+		<page-view name="editSourceRef" page="/views/controls/edit/editSourceRef.cfm"/>
+		
+		<!-- standards_package -->
+		<page-view name="showStandardsPackages" page="/views/controls/display/showStandardsPackages.cfm"/>
+		<page-view name="enterStandardsPackage" page="/views/controls/entry/enterStandardsPackage.cfm"/>
+		<page-view name="editStandardsPackage" page="/views/controls/edit/editStandardsPackage.cfm"/>	
+		
+		<!-- user_groups -->	
+		<page-view name="showUserGroups" page="/views/controls/display/showUserGroups.cfm"/>
+		<page-view name="editUserGroup" page="/views/controls/edit/editUserGroup.cfm"/>
+		
+		<!-- value_domain -->
+		<page-view name="showValueDomains" page="/views/controls/display/showValueDomains.cfm"/>
+		<page-view name="enterValueDomain" page="/views/controls/entry/enterValueDomain.cfm"/>
+		<page-view name="editValueDomain" page="/views/controls/edit/editValueDomain.cfm"/>				
+	</page-views>
+	
+	<!-- PLUGINS -->
+	<plugins>
+		<!-- don't forget to map to the "coldspring" installation directory in CF Admin.	-->
+		<!-- make sure to set the 'ColdSpringComponentsLocation' property to the complete path to the
+					defaultBeanFactory file up there in the <properties> block at the head of this file. -->
+		<plugin name="coldspringPlugin" type="META.plugins.ColdspringPlugin" />
+		<!-- check whether a user is logged on at the beginning of each request -->
+		<plugin name="authenticationPlugin" type="META.plugins.authenticationPlugin" />
+	</plugins>
+</mach-ii>

@@ -1,0 +1,12 @@
+td {font-family:Arial}
+
+.header {background-color:#99CCFF;font-weight:bold;text-align:center}
+.attributeHeader {background-color:#99CCFF;font-weight:normal;text-align:center}
+.columnHeader {background-color:#99CCFF;font-weight:normal;text-align:center;vertical-align:text-top}
+.navStrip {background-color:#99CCFF}
+.required {color:red}
+
+.reportHeader {background-color:#E8E8E8;font-weight:bold;text-align:center}
+.reportColumnHeader {background-color:#E8E8E8;font-weight:normal;text-align:center;vertical-align:text-top}
+
+.assocTable {background-color:#F7F7F7;}

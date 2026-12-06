@@ -1,0 +1,108 @@
+META: DEVELOPMENT WORKING NOTES
+
+- Database
+create database from DDL (the 'no triggers' one) file.
+create dsn named "META_DSN" in CF Admin "Data Sources" section.
+
+- Mach II
+install the skeleton and rename it to META.
+create "META" mapping in CF Admin's "mappings" section.
+install the Mach II framework files under the META root folder and create "machII" mapping in CF Admin's "mappings" section
+
+- Coldspring
+install coldspring 'beans' folder under the META root folder and map to this folder with CF admin's 'custom tag' section
+use the plugin coldspring.machii.ColdspringPlugin in the MachII.plugins folder
+
+when you create new beans, or make any changes to the beanDefinitionFile, you need to restart the CFMX service,
+because the ColdSpring/bean stuff is instantiated in the on_application_start event.
+
+add:
+<property name="ColdSpringComponentsLocation" value="THE:\path\to\the\beanDefinitionFile.xml"/>
+to the "<properties>" block in /config/mach-ii.xml
+
+create the beanDefinitionFile? just concatenate all of the Illudium files by hand (the bean tagsets only).
+
+- Illudium code generator
+*** USE THE DEFAULT TEMPLATE SETTING ***
+
+For the "CFC Path" box:
+Enter only the name of the entity (the tablename, basically)
+
+For the "File System Save Path" box:
+The:\path\to\the\entity\subfolder\
+
+generate all table entities into the /META/model folder by creating sub-folders for each entity and
+save all of the generated code in the respective folder(s).
+
+===
+
+Generated CFC's
+- The generator doesn't recognize odd pluralization of object names, eg. the plural of "entity"
+		is "entitys", not "entities"; the plural of "data_element_registration_status" is
+		"data_element_registration_statuss", and so on. just a gotcha to be aware of.
+
+- xxx.cfc is a bean.
+- xxxColdspring.xml is the bean definition file for the object. 
+		these would be cut-and-pasted into one large beanDefinitionFile.xml, to keep it simple.
+- xxxDAO.cfc is all of actual CRUD code for the xxx object. it's usually accessed by the service component.
+- xxxGateway.cfc provides query/data access alternative methods to Service.
+- xxxService.cfc provides data access as a service to the overlying application.
+
+DON'T NEED THESE:
+- xxxTo.cfc is a POJO/Transfer Object. DON'T NEED THIS FOR PRESENT PURPOSES.
+- xxxVO.as is an ActionScript version of a POJO/Value Object. DON'T NEED THIS FOR PRESENT PURPOSES.
+
+===
+
+Listener components:
+
+- Create Listener components for a model entity/thing to consolidate/return data to the application.
+	- Typically a Service object is used, but there are occaisions where a Gateway, or even a DAO object work better.
+	- The listener for the Data_Element entity is a good example of what goes into building a listener.
+
+===
+
+Remote components:
+
+- Remotes are siblings to Listeners; they can both be considered 'wrapper' classes/components.
+	- Listeners consolidate and return data to the requesting entity/thing much like custom tags.
+	- Remotes consolidate and return data using the, well..., remoting functionality that is typically used for Flash/Flex.
+		- Remotes are used almost exclusively in conjunction with AJAX calls from the UI.
+- Use Service/DAO objects wherever possible, within cfscript blocks.
+	- Usually can't do updates this way, however, because the Service/DAO objects have built-in required fields that often
+			aren't available from the call to the remote component's method. These are usually 'setXXX()' methods that involve 
+			a single field of a bean, and not an entire bean.	
+			Have to use cfquery blocks in the remote methods in these cases.		
+						
+===
+
+*******************************************************************************************************************************************
+*******************************************************************************************************************************************
+*******************************************************************************************************************************************
+
+20070731:
+*** LOSING THE TIME HALF OF THE DATETIME CF-SUBMITTED VALUES ***
+TODO: (try CreateOBDCdate(), or something...)
+
+20070823:
+TODO: the 'data elements by org' report wants to find an 'isDataSteward' flag-sort of thing somewhere, but
+as it stands, we're only looking at data stewards, no other person types. this raises the question of
+when/why other person types are/could be assigned to a data element.
+
+20070920:
+TODO: need to add code to create 'cf_databaseAccess' user to db create script(s)?
+
+20071004:
+*** IN ADDITION TO THE 'DELETE' FUNCTIONALITY, THE APP NEEDS TO BE ABLE TO ACTIVATE/DEACTIVATE A REF TABLE VALUE ***
+TODO: the following tables need 'ACTIVE_FLG' field:
+	- BUSINESS_ARCHITECTURE_SEGMENT_REF
+	-	DATA_ELEMENT_DATA_TYPE_REF
+
+20071231:
+TODO: what is this 'person_level' field in the 'Person' table for?
+
+20080104:
+TODO: how are we going to practice change management as this thing moves out to deployment?
+- The access control stuff hasn't been settled on and isn't fully implemented yet.
+- There hasn't been any UI requirements gathering/analysis.
+- 
