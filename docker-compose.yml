@@ -1,0 +1,21 @@
+services:
+  mssql:
+    build:
+      context: ./docker/mssql
+      dockerfile: Dockerfile
+    image: meta-mssql:2022
+    pull_policy: build
+    platform: linux/amd64
+    container_name: meta-sql
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
+      MSSQL_PID: ${MSSQL_PID:-Developer}
+    volumes:
+      - meta_mssql_data:/var/opt/mssql
+    restart: unless-stopped
+
+volumes:
+  meta_mssql_data:

@@ -10,13 +10,8 @@
 		<property name="parameterPrecedence" value="form"/>
 		<property name="maxEvents" value="10"/> 
 		<property name="exceptionEvent" value="exception"/>
-		<!-- the bean definition file for all of the coldspring stuff -->
-		<!-- the laptops -->
-		<property name="ColdSpringComponentsLocation" value="C:\work\projects\WebWorld\NRC\META\config\beanDefinitionFile.xml"/>
-		<!-- the dell workstation 
-		<property name="ColdSpringComponentsLocation" value="G:\projects\META\config\beanDefinitionFile.xml"/> -->
-		<!-- the ???
-		<property name="ColdSpringComponentsLocation" value="X:\???\META\config\beanDefinitionFile.xml"/> -->
+		<!-- Absolute web path; ColdspringPlugin expands when configFilePathIsRelative=true -->
+		<property name="ColdSpringComponentsLocation" value="/config/beanDefinitionFile.xml"/>
 	</properties>
 
 	<!-- LISTENERS -->	
@@ -1133,7 +1128,11 @@
 		<!-- don't forget to map to the "coldspring" installation directory in CF Admin.	-->
 		<!-- make sure to set the 'ColdSpringComponentsLocation' property to the complete path to the
 					defaultBeanFactory file up there in the <properties> block at the head of this file. -->
-		<plugin name="coldspringPlugin" type="META.plugins.ColdspringPlugin" />
+		<plugin name="coldspringPlugin" type="META.plugins.ColdspringPlugin">
+			<parameters>
+				<parameter name="configFilePathIsRelative" value="true"/>
+			</parameters>
+		</plugin>
 		<!-- check whether a user is logged on at the beginning of each request -->
 		<plugin name="authenticationPlugin" type="META.plugins.authenticationPlugin" />
 	</plugins>

@@ -1,0 +1,19 @@
+{
+    "name":"META",
+    "app":{
+        "cfengine":"adobe@2018",
+        "mappings":{
+            "/META":"./",
+            "/MachII":"./MachII",
+            "/coldspring":"./coldspring"
+        }
+    },
+    "web":{
+        "http":{
+            "port":8080
+        }
+    },
+    "cfconfig":{
+        "file":".cfconfig.json"
+    }
+}

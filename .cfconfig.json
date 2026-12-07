@@ -1,0 +1,14 @@
+{
+  "debuggingEnabled": true,
+  "robustExceptionEnabled": true,
+  "datasources": {
+    "META_DSN": {
+      "dbdriver": "MSSQLServer",
+      "host": "${DB_HOST}",
+      "port": "${MSSQL_PORT}",
+      "database": "${DB_DATABASE}",
+      "username": "${DB_USERNAME}",
+      "password": "${MSSQL_SA_PASSWORD}"
+    }
+  }
+}

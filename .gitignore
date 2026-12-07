@@ -50,6 +50,8 @@ $RECYCLE.BIN/
 **/WEB-INF/
 **/lucee/
 **/.CFConfig.json
+!.cfconfig.json
+*.session.sql
 cfusion/
 cfusion.ear/
 cfusion.war/

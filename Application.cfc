@@ -8,7 +8,10 @@
 	<cfset this.setClientCookies = false />
 	<cfset this.setDomainCookies = false />
 	<cfset this.sessionTimeOut = CreateTimeSpan(0,12,0,0) />
-	<cfset this.applicationTimeOut = CreateTimeSpan(1,0,0,0) />	
+	<cfset this.applicationTimeOut = CreateTimeSpan(1,0,0,0) />
+	<cfset this.mappings["/META"] = ExpandPath(".") />
+	<cfset this.mappings["/MachII"] = ExpandPath("./MachII") />
+	<cfset this.mappings["/coldspring"] = ExpandPath("./coldspring") />
 
 	<!---
 	PROPERTIES - MACH-II SPECIFIC
@@ -40,7 +43,7 @@
 		<cfset defaultAttributes.dsn = application.dsn /> 
 		<cfset application.beanFactory = createObject("component", "coldspring.beans.DefaultXmlBeanFactory").init(defaultProperties, defaultAttributes) />
 		<!--- the 'false' argument tells the app to NOT perform lazy-loading, meaning that the app doesn't wait for a bean request to create the bean --->
-		<cfset application.beanFactory.loadBeansFromXmlFile(getAppManager().getPropertyManager().getProperty("ColdSpringComponentsLocation"), false) />
+		<cfset application.beanFactory.loadBeansFromXmlFile(getDirectoryFromPath(getCurrentTemplatePath()) & "config/beanDefinitionFile.xml", false) />
 	</cffunction>
 
 	<cffunction name="onApplicationEnd" returntype="void" output="false"
